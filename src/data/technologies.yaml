@@ -530,6 +530,34 @@ gspread:
   group: exploratory
   description: A Python client library for the Google Sheets API that reads and writes spreadsheet cells, ranges and tabs.
 
+alexaskillskit:
+  name: Alexa Skills Kit
+  url: https://developer.amazon.com/en-US/alexa/alexa-skills-kit
+  kind: tool
+  group: exploratory
+  description: Amazon's SDKs, APIs and developer console for building custom voice skills for Alexa devices, with interaction models, request handlers and SSML speech output.
+
+flask:
+  name: Flask
+  url: https://flask.palletsprojects.com/
+  kind: framework
+  group: exploratory
+  description: A lightweight Python web framework for building HTTP services and APIs with simple routing and minimal setup.
+
+claude:
+  name: Claude (Anthropic)
+  url: https://www.anthropic.com/claude
+  kind: tool
+  group: exploratory
+  description: Anthropic's family of large language models, used through the API or the Claude Code command-line tool, including headless runs from scripts.
+
+gemini:
+  name: Google Gemini API
+  url: https://ai.google.dev/gemini-api/docs
+  kind: tool
+  group: exploratory
+  description: Google's hosted large language model API, with fast Flash models for low-latency chat and an official Python SDK.
+
 # Approach
 componentdrivenarchitecture:
   name: Component-Driven Architecture
