@@ -5,7 +5,7 @@
   name: Alexa Brain — Conversational Voice Assistant on a Home Server
   start: Nov 2026
   end: Nov 2026
-  description: "Custom Alexa skill that turns an Echo into a back-and-forth voice assistant, answered by a language model on a home server. Alexa handles speech recognition and speech output; a Python (Flask) service on the server keeps per-session conversation history and sends each turn to a swappable model backend (Claude CLI, Gemini API or Gemini CLI). A hard 6.5 s timeout keeps replies inside Alexa's 8 s limit. Alexa could not connect to the domain's ECDSA-only Cloudflare certificate, so an Alexa-hosted relay function forwards requests through a Cloudflare Tunnel, checked with a shared secret and timestamp. A second, direct route verifies Amazon's request signatures and certificate chain. Replies are cleaned for speech and given a custom voice and speaking pace with SSML."
+  description: "Custom Alexa skill that turns an Echo into a conversational voice assistant powered by a language model running on a home server. A Python service remembers the conversation, works with different AI models, and answers quickly enough for natural back-and-forth speech. It connects to Alexa through a secure Cloudflare Tunnel, with a custom voice and speaking pace."
   type: others
   technologies:
     [
