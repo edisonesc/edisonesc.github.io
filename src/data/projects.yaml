@@ -23,7 +23,7 @@
   name: Training Intelligence — Personal Training Dashboard
   start: Nov 2026
   end: Present
-  description: "Personal health and training dashboard built on a private Google Sheet, which stays the source of truth for lifts, recovery, Garmin figures and meal prep. A Python job fits a linear trend per exercise and checks it against a naive baseline, then writes a forecast back to the sheet only when it beats that baseline. An Angular 20 app signs in with Google and reads the sheet in the browser with the owner's own token, so no copy of the data is stored on a server. Includes a 2D and 3D muscle map. Deployed as a static site on Cloudflare Workers."
+  description: "Personal training dashboard for lifts, recovery, Garmin data and daily logs. The data started in a private Google Sheet and now lives in Cloudflare D1 behind a Worker API that only the owner can call; the Sheet is kept as a nightly export in its original layout. An Angular 20 PWA logs workouts and daily entries with undo and queued saves, and shows charts, a training calendar, and 2D and 3D muscle maps. Python jobs import Garmin data, fit a trend per exercise, and publish a forecast only where it beats a naive baseline in backtests. AI features (weekly review, a chat over the full training history, a next-week plan draft, reading picks and narrated report videos) run on a self-hosted service that calls CLI models in a fallback order. Prompts stay on the server, figures in answers are checked against the data, and personal notes are never sent. Google sign-in with server-held refresh tokens, deployed on Cloudflare Workers."
   type: web
   technologies:
     [
@@ -37,6 +37,8 @@
       primeng,
       githubactions,
       cloudflare,
+      sqlite,
+      threejs,
     ]
 
 - id: laya-pr-review
