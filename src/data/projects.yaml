@@ -1,6 +1,14 @@
 # Newest first. technologies = ids from technologies.yaml.
 # cvExclude: true keeps a project on the site but out of the CV.
 
+- id: knuc-apps
+  name: KNUC Apps — Self-hosted Utility Apps and Music Downloader
+  start: Dec 2026
+  end: Present
+  description: "A platform for small personal utility apps on a home server, built as one FastAPI service in Docker. Each app is a self-contained package that plugs into a shared page layout, launcher and sign-in check, so new apps follow the same pattern. It is reached through a Cloudflare Tunnel behind Cloudflare Access, and the service also verifies the Access token itself, refusing every request if sign-in is not configured. The first app saves songs from YouTube, YouTube Music, Spotify and Instagram Reels as tagged mp3 files with cover art. Links are checked against an allow-list, downloads run in a SQLite-backed queue that survives restarts, and files are staged before they join the library. A plain HTML and JavaScript page handles the queue, search, playback, download and delete, in light and dark mode on desktop and mobile. A weekly rebuild keeps the download tools current."
+  type: web
+  technologies: [python, fastapi, docker, sqlite, ffmpeg, ytdlp, cloudflare, html]
+
 - id: alexa-brain
   name: Alexa Brain — Conversational Voice Assistant on a Home Server
   start: Nov 2026

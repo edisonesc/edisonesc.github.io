@@ -544,6 +544,21 @@ flask:
   group: exploratory
   description: A lightweight Python web framework for building HTTP services and APIs with simple routing and minimal setup.
 
+fastapi:
+  name: FastAPI
+  url: https://fastapi.tiangolo.com/
+  kind: framework
+  group: exploratory
+  description: A modern Python web framework for building APIs with type hints, automatic request validation and async support.
+
+ytdlp:
+  name: yt-dlp
+  url: https://github.com/yt-dlp/yt-dlp
+  kind: tool
+  group: exploratory
+  hidden: true
+  description: A command-line and Python library for downloading audio and video from YouTube and many other sites.
+
 claude:
   name: Claude (Anthropic)
   url: https://www.anthropic.com/claude
