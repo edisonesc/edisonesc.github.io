@@ -32,10 +32,17 @@
             - Conducted deep root-cause analysis on architectural bottlenecks and recurring production issues to improve delivery stability.
         - title: Technical Leadership & Engineering Enablement
           highlights:
-            - Leveraged AI-assisted development to accelerate delivery, reviewing generated output and refining solutions to maintain architectural integrity.
             - Directed frontend architecture of a critical Bixby service during a 2-month HQ engagement in Suwon, aligning technical strategy with evolving business goals.
             - Presented architectural proposals and modernization strategy to HQ and SRPH leadership.
             - Provided cross-functional technical leadership across planning, triage, solution validation, and delivery coordination.
+        - title: Applied AI & ML Delivery
+          highlights:
+            - Acted as the delivery bridge between research counterparts and ML codebases (gradient-boosted models, knowledge-graph reasoning, hypergraph pipelines, and an automated repair bot), using AI tooling to break down requests and turn them into repository changes.
+            - Ran end-to-end training and evaluation pipelines on dedicated training infrastructure, delivering model improvements including reduced model size and early-stopping optimization.
+            - Directed autonomous AI agents to explore and score candidate model improvements through partial training and testing runs, then used the results, which the agents documented themselves, to choose which optimization path to commit to.
+            - Leveraged AI-assisted development to accelerate delivery, reviewing generated output and refining solutions to maintain architectural integrity.
+            - Initiated an interactive documentation platform that maps architecture flows across several ML projects, making a complex system easier to understand than static Markdown.
+            - Built a centralized engineering dashboard that brings together GitHub issues, pull requests, reviews, and status across project repositories, backed by an event-driven audit ledger that records every workspace change, including uncommitted files and who made them.
 
 - id: accenture-inc-jul-2021
   organization: Accenture Inc.
