@@ -43,6 +43,12 @@
             - Leveraged AI-assisted development to accelerate delivery, reviewing generated output and refining solutions to maintain architectural integrity.
             - Initiated an interactive documentation platform that maps architecture flows across several ML projects, making a complex system easier to understand than static Markdown.
             - Built a centralized engineering dashboard that brings together GitHub issues, pull requests, reviews, and status across project repositories, backed by an event-driven audit ledger that records every workspace change, including uncommitted files and who made them.
+        - title: Internal Hackathon — Multi-Agent Engineering Workspace
+          highlights:
+            - Co-led a team that placed 4th in an internal hackathon with a visual "AI office" where a director assigns GitHub issues to a lead agent and specialized role agents such as backend engineer, frontend designer, and tester.
+            - Designed a model-agnostic agent architecture in which agents on different providers (Claude, GPT, Gemini) work side by side on the same task, each role matched to the model best suited to it.
+            - Built an iterative delivery loop through development, review, and testing phases, automatically sending review findings back to development for the lead and role agents to resolve.
+            - Enabled live interaction with the agent team, letting the director ask any agent about its status and current work from the visual workspace.
 
 - id: accenture-inc-jul-2021
   organization: Accenture Inc.
