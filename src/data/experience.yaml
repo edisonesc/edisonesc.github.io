@@ -37,12 +37,20 @@
             - Provided cross-functional technical leadership across planning, triage, solution validation, and delivery coordination.
         - title: Applied AI & ML Delivery
           highlights:
-            - Acted as the delivery bridge between research counterparts and ML codebases (gradient-boosted models, knowledge-graph reasoning, hypergraph pipelines, and an automated repair bot), using AI tooling to break down requests and turn them into repository changes.
-            - Ran end-to-end training and evaluation pipelines on dedicated training infrastructure, delivering model improvements including reduced model size and early-stopping optimization.
+            - Bridged domain requirements and AI-assisted engineering on machine learning and API services for product repair (gradient-boosted models, knowledge-graph reasoning, hypergraph pipelines, and an automated repair bot), scoping AI work with precise context and owning requirements, validation, documentation, and delivery across the lifecycle.
+            - Turned an open question about model performance into pre-defined experiments run end to end on dedicated training infrastructure, delivering improvements including early-stopping optimization and a configuration that cut model size by about 80% and raised the primary accuracy metric by 4 points across three random seeds, with serving compatibility verified and default behavior unchanged.
             - Directed autonomous AI agents to explore and score candidate model improvements through partial training and testing runs, then used the results, which the agents documented themselves, to choose which optimization path to commit to.
-            - Leveraged AI-assisted development to accelerate delivery, reviewing generated output and refining solutions to maintain architectural integrity.
+            - Defined requirements for a standardized API response section (record selection rules and handling of unverified data) and for human-readable naming sourced from a reference file, used AI for the implementation, loader, and 31 new tests, and reviewed the output against the requirements before merge.
+            - Translated domain expertise into a rule layer that adjusts predictions for known symptom patterns, shipped in shadow mode so the rules could be verified before affecting live output.
+            - Ran pipeline changes end to end to confirm the knowledge graph tracks pull request activity before relying on it.
             - Initiated an interactive documentation platform that maps architecture flows across several ML projects, making a complex system easier to understand than static Markdown.
             - Built a centralized engineering dashboard that brings together GitHub issues, pull requests, reviews, and status across project repositories, backed by an event-driven audit ledger that records every workspace change, including uncommitted files and who made them.
+        - title: Experiment Tracking & Documentation
+          highlights:
+            - Wrote each AI-driven experiment's success criteria and failure threshold before running it, so AI-generated analysis could not redefine success after the fact.
+            - Kept a decision trail, recording plans before code changes and documenting each decision with the checks that passed, the one that missed, and the fallback option.
+            - Documented failed hypotheses with their numbers, so the team did not spend compute re-testing them.
+            - Maintained an append-only ledger of results and commands, with superseded plans clearly marked, so teammates and agents can trace every decision.
         - title: Internal Hackathon — Multi-Agent Engineering Workspace
           highlights:
             - Co-led a team that placed 4th in an internal hackathon with a visual "AI office" where a director assigns GitHub issues to a lead agent and specialized role agents such as backend engineer, frontend designer, and tester.
