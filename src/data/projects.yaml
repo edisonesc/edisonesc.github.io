@@ -1,6 +1,15 @@
 # Newest first. technologies = ids from technologies.yaml.
 # cvExclude: true keeps a project on the site but out of the CV.
 
+- id: knuc-photos
+  name: KNUC Photos — Self-hosted Photo Dumps and Public Gallery
+  start: Dec 2026
+  end: Present
+  description: "Photo and clip dumps on a home server, run as two Docker services from one repo. A private React app, behind Cloudflare Access, handles resumable chunked uploads of whole folders, a trimmer for long clips, drag-and-drop ordering, captions, albums and publishing. A worker makes WebP sizes and H.264 versions with location and camera data removed, and builds a depth map for each photo with a small ONNX depth model running on the CPU. The public gallery is a read-only FastAPI site that sees only a published list of web versions, never the originals or the database. Its home page shows the feed as a 3D spiral of depth-lifted point clouds in three.js, with a justified grid, albums and a full-screen viewer that also work without JavaScript. Every photo is shown through a teal-and-orange grade and film grain, and the stored files stay as shot."
+  url: https://gallery.escx.uk
+  type: web
+  technologies: [python, fastapi, react, typescript, vite, threejs, docker, sqlite, ffmpeg, cloudflare, vitest]
+
 - id: knuc-apps
   name: KNUC Apps — Self-hosted Utility Apps and Music Downloader
   start: Dec 2026
