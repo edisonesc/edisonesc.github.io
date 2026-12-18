@@ -51,12 +51,14 @@
             - Kept a decision trail, recording plans before code changes and documenting each decision with the checks that passed, the one that missed, and the fallback option.
             - Documented failed hypotheses with their numbers, so the team did not spend compute re-testing them.
             - Maintained an append-only ledger of results and commands, with superseded plans clearly marked, so teammates and agents can trace every decision.
-        - title: Internal Hackathon — Multi-Agent Engineering Workspace
+        - title: Internal Hackathon — HeistOS, Multi-Agent Engineering Workspace
           highlights:
-            - Co-led a team that placed 4th in an internal hackathon with a visual "AI office" where a director assigns GitHub issues to a lead agent and specialized role agents such as backend engineer, frontend designer, and tester.
+            - Co-led a team that placed 4th in an internal hackathon with HeistOS, a self-hosted AI engineering workspace that turns GitHub issues into reviewable pull requests while keeping people in control of approvals and publication.
+            - Built the issue-to-pull-request flow, in which a human director approves the plan, a lead agent and specialized role agents (backend engineer, frontend designer, tester) work on the issue in isolated workspaces, and the platform merges their changes, runs checks, and prepares a pull request for human review.
             - Designed a model-agnostic agent architecture in which agents on different providers (Claude, GPT, Gemini) work side by side on the same task, each role matched to the model best suited to it.
             - Built an iterative delivery loop through development, review, and testing phases, automatically sending review findings back to development for the lead and role agents to resolve.
-            - Enabled live interaction with the agent team, letting the director ask any agent about its status and current work from the visual workspace.
+            - Made the work easy to follow and share through a 3D office, where the director can ask any agent about its status and current work, and a narrated replay of each run.
+            - Delivered as a working prototype, validated with a draft pull request in a sandbox repository.
 
 - id: accenture-inc-jul-2021
   organization: Accenture Inc.
