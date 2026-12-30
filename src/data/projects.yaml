@@ -1,6 +1,14 @@
 # Newest first. technologies = ids from technologies.yaml.
 # cvExclude: true keeps a project on the site but out of the CV.
 
+- id: home-cinema
+  name: Home Cinema — Self-hosted Movie Player and TV Remote
+  start: Dec 2026
+  end: Present
+  description: "A web app that plays movies, photos and video links on a TV at home from any phone, running on a Raspberry Pi 3 with no keyboard and nobody on site to fix it. A Flask service on the Pi drives the hardware video player, draws messages over the picture, and sends every change to all open pages with server-sent events. Button presses are numbered so a retry never runs twice, and a movie continues by itself after a crash or power cut. A stronger home server does the heavy work: it downloads videos, converts 4K and HEVC files to 1080p with FFmpeg in locked-down containers, streams links while they are still arriving, and sends phone alerts when the Pi goes offline. Movies can also play in the browser with the position shared with the TV, straight over the home Wi-Fi through signed links when the viewer is there, and over the internet otherwise. It is reached through a Cloudflare Tunnel, with Google sign-in checked on the Pi. The page is an installable app in plain JavaScript, with an interactive architecture map that automated tests compare with the code."
+  type: web
+  technologies: [python, flask, rpi, docker, ffmpeg, ytdlp, cloudflare, html]
+
 - id: knuc-photos
   name: KNUC Photos — Self-hosted Photo Dumps and Public Gallery
   start: Dec 2026
