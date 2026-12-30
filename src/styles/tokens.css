@@ -25,6 +25,19 @@
 	--surface: #fdfcf9;
 	--shadow-card: 0 1px 2px rgb(26 26 24 / 0.04), 0 8px 28px rgb(26 26 24 / 0.06);
 	--radius-sm: 2px;
+	/* Project cards and their dialog. */
+	--radius-card: 8px;
+	--chip: #f2ede5;
+	/* Placeholder art in project cards; the same in both themes, like a screenshot would be. */
+	--shot-bg: #24231f;
+	--shot-panel: #131210;
+	--shot-line: #3a3833;
+	--shot-ink: #ede8e1;
+	--shot-forest: #48694f;
+	--shot-stone: #8d877c;
+	--shot-paper: #faf8f4;
+	--shot-paper-ink: #1a1a18;
+	--shot-paper-line: #d8d3cc;
 	/* The hero name: a deep forest ink (13.4:1 on --bg). */
 	--ink-display: #16301f;
 
@@ -83,5 +96,6 @@
 	--surface: #141310;
 	--shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 28px rgb(0 0 0 / 0.35);
 	--ink-display: #ede8e1;
+	--chip: #2a2826;
 	color-scheme: dark;
 }

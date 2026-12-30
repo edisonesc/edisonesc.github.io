@@ -1,6 +1,7 @@
 import { type CollectionEntry, getCollection, getEntries } from "astro:content";
 import techSource from "../data/technologies.yaml?raw";
 import { toMonthIndex } from "./dates";
+import { assertShotFolders } from "./shots";
 
 export type Technology = CollectionEntry<"technologies">;
 export type Project = CollectionEntry<"projects">;
@@ -13,11 +14,27 @@ export async function getProjects({ forCv = false } = {}) {
 	const all = await getCollection("projects", (p) => !forCv || !p.data.cvExclude);
 	// The file loader only logs a YAML parse error, so without this a broken file deploys an empty site.
 	if (all.length === 0) throw new Error("No projects loaded: check src/data/projects.yaml for a YAML error.");
+	if (!forCv) assertShotFolders(all.map((p) => p.id));
 	return Promise.all(
 		all.sort(newestFirst).map(async (p) => ({ ...p, technologies: await getEntries(p.data.technologies) })),
 	);
 }
 export type ProjectWithTech = Awaited<ReturnType<typeof getProjects>>[number];
+
+/** Filters above the project cards: the project type, plus AI for anything built on a model. */
+export const PROJECT_CATEGORIES = [
+	{ key: "web", label: "Web" },
+	{ key: "mobile", label: "Mobile" },
+	{ key: "system", label: "Systems" },
+	{ key: "others", label: "Tools" },
+	{ key: "ai", label: "AI" },
+] as const;
+const AI_TECH = new Set(["laya", "ollama", "claude", "gemini", "deepseek", "openai", "tensorflow"]);
+
+export function projectCategories(p: Project | ProjectWithTech): string[] {
+	const ai = p.data.technologies.some((t) => AI_TECH.has(t.id));
+	return ai ? [p.data.type, "ai"] : [p.data.type];
+}
 
 export async function getExperience({ forCv = false } = {}) {
 	const all = (await getCollection("experience", (e) => !forCv || !e.data.cvExclude)).sort(newestFirst);

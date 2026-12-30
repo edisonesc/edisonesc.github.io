@@ -35,6 +35,8 @@ const projects = defineCollection({
 	schema: z.object({
 		name: z.string(),
 		...range,
+		/** One short line for the project card; the card falls back to a clamped description. */
+		summary: z.string().max(110).optional(),
 		description: z.string(),
 		url: z.url().optional(),
 		/** false hides the "Live" reachability badge for this project. */

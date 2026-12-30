@@ -93,24 +93,17 @@ const socials = [
 
 		<section id="projects" class="wrap section" aria-labelledby="projects-title">
 			<hr class="rule rule-extend" />
-			<div class="grid-editorial pt-8">
-				<div class="sticky-heading">
-					<h2 id="projects-title">Projects</h2>
-					<p class="label mt-3">{projects.length} personal and course projects</p>
-				</div>
-				<div class="reveal -mt-px"><ProjectList projects={projects} /></div>
+			<div class="pt-8">
+				<ProjectList projects={projects}>
+					<h2 id="projects-title" slot="title">Personal Projects</h2>
+				</ProjectList>
 			</div>
 		</section>
 
 		<section id="skills" class="wrap section" aria-labelledby="skills-title">
 			<hr class="rule rule-extend" />
 			<div class="grid-editorial pt-8">
-				<div class="sticky-heading">
-					<h2 id="skills-title">Skills</h2>
-					<p class="t-small mt-3 max-w-[30ch] text-ink-soft">
-						Bold marks the stack I use day to day. Hover a name for details.
-					</p>
-				</div>
+				<h2 id="skills-title" class="sticky-heading">Skills</h2>
 				<div class="reveal"><TechGrid /></div>
 			</div>
 		</section>

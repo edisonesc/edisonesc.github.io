@@ -1,8 +1,11 @@
 # Newest first. technologies = ids from technologies.yaml.
+# summary = the short line on the project card; description shows in its details dialog and on the CV.
+# Pictures: src/assets/projects/<id>/, added with `npm run shots -- <id> <files>`. Without any, the card draws a placeholder.
 # cvExclude: true keeps a project on the site but out of the CV.
 
 - id: home-cinema
   name: Home Cinema — Self-hosted Movie Player and TV Remote
+  summary: "Movies, photos and video links on a home TV, controlled from any phone."
   start: Dec 2026
   end: Present
   description: "Web app for playing movies, photos and video links on a home TV from any phone, or watching in the browser. A Raspberry Pi runs the player and a home server handles the heavier work, such as downloads and video conversion. Built to recover by itself, with live updates across devices, phone alerts and Google sign-in."
@@ -11,15 +14,16 @@
 
 - id: knuc-photos
   name: KNUC Photos — Self-hosted Photo Dumps and Public Gallery
+  summary: "Photo and clip dumps on a home server, with private management and a public 3D gallery."
   start: Dec 2026
   end: Present
   description: "Photo and clip dumps on a home server, run as two Docker services from one repo. A private React app, behind Cloudflare Access, handles resumable chunked uploads of whole folders, a trimmer for long clips, drag-and-drop ordering, captions, albums and publishing. A worker makes WebP sizes and H.264 versions with location and camera data removed, and builds a depth map for each photo with a small ONNX depth model running on the CPU. The public gallery is a read-only FastAPI site that sees only a published list of web versions, never the originals or the database. Its home page shows the feed as a 3D spiral of depth-lifted point clouds in three.js, with a justified grid, albums and a full-screen viewer that also work without JavaScript. Every photo is shown through a teal-and-orange grade and film grain, and the stored files stay as shot."
-  url: https://gallery.escx.uk
   type: web
   technologies: [python, fastapi, react, typescript, vite, threejs, docker, sqlite, ffmpeg, cloudflare, vitest]
 
 - id: knuc-apps
   name: KNUC Apps — Self-hosted Utility Apps and Music Downloader
+  summary: "A home-server platform for small utility apps, starting with a music downloader."
   start: Dec 2026
   end: Present
   description: "A platform for small personal utility apps on a home server, built as one FastAPI service in Docker. Each app is a self-contained package that plugs into a shared page layout, launcher and sign-in check, so new apps follow the same pattern. It is reached through a Cloudflare Tunnel behind Cloudflare Access, and the service also verifies the Access token itself, refusing every request if sign-in is not configured. The first app saves songs from YouTube, YouTube Music, Spotify and Instagram Reels as tagged mp3 files with cover art. Links are checked against an allow-list, downloads run in a SQLite-backed queue that survives restarts, and files are staged before they join the library. A plain HTML and JavaScript page handles the queue, search, playback, download and delete, in light and dark mode on desktop and mobile. A weekly rebuild keeps the download tools current."
@@ -28,6 +32,7 @@
 
 - id: alexa-brain
   name: Alexa Brain — Conversational Voice Assistant on a Home Server
+  summary: "Turns an Echo into a conversational assistant backed by a home server."
   start: Nov 2026
   end: Nov 2026
   description: "Custom Alexa skill that turns an Echo into a conversational voice assistant powered by a language model running on a home server. A Python service remembers the conversation, works with different AI models, and answers quickly enough for natural back-and-forth speech. It connects to Alexa through a secure Cloudflare Tunnel, with a custom voice and speaking pace."
@@ -46,6 +51,7 @@
 
 - id: training-intelligence
   name: Training Intelligence — Personal Training Dashboard
+  summary: "Lifts, recovery and Garmin data in one dashboard, with forecasts and AI reviews."
   start: Nov 2026
   end: Present
   description: "Personal training dashboard for lifts, recovery, Garmin data and daily logs. The data started in a private Google Sheet and now lives in Cloudflare D1 behind a Worker API that only the owner can call; the Sheet is kept as a nightly export in its original layout. An Angular 20 PWA logs workouts and daily entries with undo and queued saves, and shows charts, a training calendar, and 2D and 3D muscle maps. Python jobs import Garmin data, fit a trend per exercise, and publish a forecast only where it beats a naive baseline in backtests. AI features (weekly review, a chat over the full training history, a next-week plan draft, reading picks and narrated report videos) run on a self-hosted service that calls CLI models in a fallback order. Prompts stay on the server, figures in answers are checked against the data, and personal notes are never sent. Google sign-in with server-held refresh tokens, deployed on Cloudflare Workers."
@@ -68,20 +74,20 @@
 
 - id: laya-pr-review
   name: PR Review — AI GitHub Pull Request Reviewer (POC)
+  summary: "Scores each pull request with a self-hosted decision model and posts one review."
   start: Nov 2026
   end: Nov 2026
   description: "Proof of concept for automated pull request review. A TypeScript tool that runs on your own machine, scores each PR with a self-hosted decision model, and posts one review: approve, request changes, or comment, with inline notes on risky lines. The decision model can be swapped for another backend behind the same API. A local language model writes the review wording only and never decides the verdict."
-  url: https://github.com/edisonesc/laya-pr-review
   liveBadge: false
   type: others
   technologies: [laya, typescript, nodejs, githubactions, promptengineering]
 
 - id: issue-agent
   name: Issue Agent — GitHub Issue to Pull Request Bot (POC)
+  summary: "Turns a GitHub issue into a checked pull request, with a person in control."
   start: Nov 2026
   end: Nov 2026
   description: Proof of concept that uses an AI model to turn a GitHub issue into a pull request. A person decides when it starts and reviews everything before it is merged. The tool runs its own checks (lint, type-check, build) on the model's work and only opens a pull request if they pass. The AI model can be swapped without changing the code. Built with AI assistance to explore how far a supervised agent can go on small site changes, and tried out on this portfolio's repository.
-  url: https://github.com/edisonesc/issue-agent
   type: others
   technologies:
     [
@@ -97,6 +103,7 @@
 
 - id: laya-issue-triage
   name: Laya Issue Triage — AI GitHub Issue Labelling Bot (POC)
+  summary: "Labels GitHub issues by type, urgency and missing info on a self-hosted runner."
   start: Oct 2026
   end: Nov 2026
   liveBadge: false
@@ -116,8 +123,9 @@
 
 - id: sesh-it
   name: Sesh It — Online Multiplayer 3D Boxing Game
+  summary: "Browser-based 3D boxing with online multiplayer and rollback netcode."
   start: Oct 2026
-  end: Present
+  end: Oct 2026
   description: Browser-based 3D boxing game with online multiplayer, built as a TypeScript monorepo. A deterministic 60 Hz simulation shared by client and server powers rollback netcode, verified identical across Node, Chromium, Firefox and WebKit in CI. React Three Fiber/Rapier client, NestJS API with PostgreSQL and Redis sessions, and a Colyseus game server that scales through Redis and was load-tested to ~150 concurrent fights per process. Deployed with Docker, Caddy and Cloudflare Tunnel. Leveraged agents through spec-first workflows, retaining ownership of architecture, technical constraints, and automated validation.
   type: web
   technologies:
@@ -152,6 +160,7 @@
 
 - id: analytics-engine
   name: Analytics Engine — Self-hosted Business Intelligence Platform
+  summary: "Self-hosted BI with a SQL editor, chart builder and drag-and-drop dashboards."
   start: Mar 2026
   end: Present
   description: Architected and built a production-grade BI tool from the ground up using Next.js 19 App Router, NestJS, Node.js, React 19, TypeScript, and MySQL. Features include a multi-tab SQL editor with schema browsing, a NestJS/Node.js-backed API layer, a chart builder supporting 10 visualization types, drag-and-drop dashboard composition, real-time cross-chart filtering, role-based access control, and embeddable public dashboards. Leveraged AI tools (Claude, ChatGPT, Gemini, NotebookLM) as an acceleration layer for implementation and exploration, with all outputs critically evaluated, adapted, and integrated—retaining full ownership of design decisions, correctness, and debugging. Designed for teams who want Superset-level capability on their own infrastructure.
@@ -176,6 +185,7 @@
 
 - id: years-tracker-v2
   name: Years Tracker V2
+  summary: "Maps a life from birthdate to target lifespan, in years done and years left."
   start: Feb 2026
   end: Feb 2026
   description: "Revamp Version of Years Tracker: Years/Life Tracker is a web-based life visualization tool that maps progress from birthdate to a target lifespan. It displays years completed and remaining, offering a clear timeline perspective to support long-term planning and intentional decision-making."
@@ -185,6 +195,7 @@
 
 - id: modular-service-architecture
   name: Modular Service Architecture (Node.js + NestJS + TypeORM)
+  summary: "A reference NestJS backend with role-based access, JWT and migrations."
   start: Feb 2026
   end: Feb 2026
   description: Designed a modular Node.js and NestJS backend reference architecture with role-based access control, JWT access/refresh token strategy, migration-driven schema management, and environment-aware configuration. Structured around domain modules to enforce clear service boundaries, reduce boilerplate setup time for new services, and standardize authentication and database migration patterns for scalable feature expansion.
@@ -193,6 +204,7 @@
 
 - id: expense-tracker
   name: Expense Tracker Integration
+  summary: "Logs expenses from Telegram chat straight into Google Sheets through n8n."
   start: Aug 2025
   end: Aug 2025
   description: Deployed an on-premise n8n automation server secured via Cloudflare tunnels and integrated Google Sheets with Telegram API for chat-based expense logging. Automated real-time data synchronization and eliminated manual spreadsheet updates, enabling immediate expense tracking through structured Telegram commands.
@@ -201,6 +213,7 @@
 
 - id: portfolio-platform
   name: Content-Driven Portfolio Platform
+  summary: "This site: portfolio and CV generated from one structured data source."
   start: Apr 2023
   end: Present
   description: Architected and built a configuration-driven frontend platform that dynamically generates portfolio and CV outputs from structured data, eliminating repetitive manual resume updates and enabling multi-format rendering from a single content source. Integrated GA4 analytics to track recruiter engagement metrics, including CV downloads and project interaction events, enabling data-driven iteration of portfolio content. Implemented CI for unit testing and automated deployment workflows to AWS/GitHub Pages for consistent release reliability.
@@ -210,6 +223,7 @@
 
 - id: speech-downloader
   name: Speech Command File Downloader
+  summary: "Finds and downloads files from spoken commands."
   start: Apr 2021
   end: Apr 2021
   description: STT and TTS web application that takes audio inputs, scrapes data from a specific website using the translated audio information and download files via magnet link to a local transmission server.
@@ -219,16 +233,18 @@
 
 - id: years-tracker
   name: Years Tracker
+  summary: "Shows the time left before a target age, 90 years by default."
   start: Feb 2021
   end: Feb 2021
   description: A personal tracker that tracks my existence and reflects time/years left before target year is met (default is 90 years).
-  url: https://edisonesc.github.io/years-tracker/home/
+  url: https://edisonesc.github.io/years-tracker/
   type: web
   technologies: [angular, typescript, momentjs, githubpages]
   cvExclude: true
 
 - id: sammy-api
   name: Sammy API
+  summary: "REST API that moved the Sammy workout app from offline storage to a shared database."
   start: Jan 2021
   end: Feb 2021
   description: Designed and implemented a Node.js and NestJS REST API that transitioned Sammy from offline SQLite-based storage to a centralized TypeORM/MySQL-backed architecture. Replaced local persistence with structured server-side CRUD operations, enabling multi-device data consistency and scalable synchronization beyond single-device limitations.
@@ -238,6 +254,7 @@
 
 - id: sammy
   name: Sammy
+  summary: "Workout app for rep-based and timed exercises, shared by QR code."
   start: Oct 2020
   end: Dec 2020
   description: Mobile application developed using Ionic with Angular. It allows user to create, edit, delete workouts, exercises. The app can also handle Rep-based and Time-based exercise. They can also be able to share their workout to other users who's interested via QR Code.
@@ -247,6 +264,7 @@
 
 - id: icons-splash-generator
   name: Icons and Splash Generator
+  summary: "Converts one image into many sizes and shares them as a zip link."
   start: Nov 2020
   end: Nov 2020
   description: Script that takes a file path and converts the image into various dimensions then uploads a download zip file and shares the download link.
@@ -256,6 +274,7 @@
 
 - id: saves
   name: Saves
+  summary: "Track progress towards the things you are saving for, with logs and images."
   start: Feb 2020
   end: Mar 2020
   description: Mobile application developed using Ionic with Angular. Implemented state management using NgRx along with NestJS as backend framework and MongoDB for the database. It allows user to save items, add logs, images and track their progress on the item they're saving for.
@@ -266,6 +285,7 @@
 
 - id: pantera
   name: Pantera
+  summary: "Semi-autonomous book-shelving robot with computer vision and line tracing."
   start: Feb 2018
   end: April 2019
   description: Developed a semi-autonomous book shelving robot integrating collision avoidance, QR matching, and line tracing. Trained a computer vision model for book spine detection and real-time gap estimation, enabling autonomous placement decisions and reducing manual shelf organization during prototype testing.
@@ -274,6 +294,7 @@
 
 - id: ojt-hours-tracker
   name: OJT Hours Tracker App
+  summary: "Android app that logs time in and out and totals training hours."
   start: Sep 2018
   end: Oct 2019
   description: Android mobile application built with Java and Firebase that logs time-in and time-out entries, automatically calculates total OJT hours, and stores records in real time. Designed to provide accurate attendance tracking, centralized cloud data storage, and easy monitoring of training hour compliance.
@@ -283,6 +304,7 @@
 
 - id: cvarst
   name: CVARST Medical System
+  summary: "Java desktop system with login, registration and doctor records, built for a course."
   start: Aug 2018
   end: Sep 2018
   description: CVARST-Act-Project is a Java-based (netbeans) application developed as part of an undergraduate academic requirement, implementing a modular CRUD system with login, registration, and management modules (e.g., doctor information and maintenance for tests).
@@ -292,6 +314,7 @@
 
 - id: mp4-to-mp3
   name: MP4 to MP3 Converter
+  summary: "Desktop tool that batch-converts MP4 files to MP3 with FFmpeg."
   start: Aug 2018
   end: Sep 2018
   description: Python-based MP4 to MP3 converter with a simple PyQt5 GUI. Uses FFmpeg to batch-convert video files to MP3, supports source/destination selection, automatic file listing, and basic filename handling for special characters. Designed for quick local audio extraction from MP4 files.
@@ -301,6 +324,7 @@
 
 - id: vehicle-renting
   name: Vehicle Renting and Billing System
+  summary: "Java course project for reserving, scheduling and billing vehicle rentals."
   start: Jul 2017
   end: Aug 2017
   description: Project developed for a course using Java and embedded Derby database. It enables users to reserve, schedule and choose a vehicle for rent. It also enables admin to perform CRUD operations from the clients and vehicles.
@@ -310,6 +334,7 @@
 
 - id: workout-nutrition
   name: Workout Generator & Nutrition Calculator
+  summary: "Android course project for workouts, calorie targets and meal planning."
   start: Jun 2017
   end: Jul 2017
   description: Mobile application project developed for a course using Java. It calculates your BMR, BMI, water intake, and total calorie intake base on how often you exercise. It also generates workouts for beginners, intermediates, and advanced, macro intake, and meal distribution.

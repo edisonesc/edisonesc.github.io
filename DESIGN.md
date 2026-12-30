@@ -18,7 +18,7 @@ Fonts load through Astro's fonts API (`astro.config.mjs`), not a Google Fonts `@
 
 ## Tokens
 
-All values live in **`src/styles/tokens.css`**, and every page (site, `/cv`, `/og`) reads from it. Don't hardcode colors, sizes or durations anywhere else. `src/styles/global.css` maps the tokens to Tailwind utilities (`bg-bg`, `text-ink-soft`, `border-rule`, …) and defines the shared classes. Timeline and hero additions: `--accent-soft` / `--accent-tint` (past-role fills), `--gold` / `--on-gold` ("Now", lede rule), `--surface` / `--shadow-card` (the timeline card), `--radius-sm` (the only radius, 2px) and `--ink-display` (the hero name).
+All values live in **`src/styles/tokens.css`**, and every page (site, `/cv`, `/og`) reads from it. Don't hardcode colors, sizes or durations anywhere else. `src/styles/global.css` maps the tokens to Tailwind utilities (`bg-bg`, `text-ink-soft`, `border-rule`, …) and defines the shared classes. Timeline and hero additions: `--accent-soft` / `--accent-tint` (past-role fills), `--gold` / `--on-gold` ("Now", lede rule), `--surface` / `--shadow-card` (the timeline card), `--radius-sm` (2px), `--radius-card` (8px, project cards only), `--shot-*` (project placeholder art) and `--ink-display` (the hero name).
 
 | Class                                            | Use                                                                                         |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
@@ -37,8 +37,8 @@ All values live in **`src/styles/tokens.css`**, and every page (site, `/cv`, `/o
 2. **Deliberate contrast deviations from the system palette:** `--ink-soft` is `#6e6b67` (Ivory) and `#8a837d` (Ink), so small labels pass WCAG AA.
 3. **Icons are thin-stroke only** (`src/components/Icon.astro`, Lucide paths, 1.5 stroke; add new ones there). The hero's social links (GitHub, LinkedIn, GitLab, email) are the only place brand marks appear, as stroke icons beside an underlined label. Technologies stay text. **The timeline has no icons.**
 4. **The hero is the name**, set as `.t-display` (in `--ink-display`) across two lines with the surname indented. Below it, left-aligned: the lede on a 2px gold left rule, the two buttons, then the social links. The hero sits on the plain background: no art, fill, border or shadow.
-5. **Sections follow one pattern:** `.rule.rule-extend`, then a `.grid-editorial` with the `h2` (and an optional `.label`) in the left column, sticky on desktop, and content on the right.
-6. **Lists are open rows:** a `border-top: 1px solid var(--rule)` row with whitespace. The timeline is the one framed card (`--surface`, `--shadow-card`). Corners are sharp or semi-sharp: `--radius-sm` (2px) at most, and buttons stay square.
+5. **Sections follow one pattern (except Projects, rule 9):** `.rule.rule-extend`, then a `.grid-editorial` with the `h2` (and an optional `.label`) in the left column, sticky on desktop, and content on the right.
+6. **Lists are open rows:** a `border-top: 1px solid var(--rule)` row with whitespace. The timeline and the project cards are the framed surfaces (`--surface`). Corners are sharp or semi-sharp (`--radius-sm`, 2px) and buttons stay square; only the project section uses `--radius-card` (8px) and pill chips/filters.
 7. **The timeline** (`CareerTimeline.astro`):
    - **Frame:** a card with the title (slotted from the page) and an All / Work / Projects / Education filter above it. The filter only appears with JS; without it every lane shows.
    - **Lanes:** a pinned left column with the lane name and a subtitle (years since the first non-intern role, project count, degree).
@@ -47,6 +47,13 @@ All values live in **`src/styles/tokens.css`**, and every page (site, `/cv`, `/o
    - **Focus:** hovering or focusing a mark dims the rest to 25% and shows an inverse ink tooltip (title in Cormorant italic, dates as a label). Tooltips flip to right-anchored past 62% of the width.
    - **Motion:** the bar draw-in (fill first, then its text) is the page's one orchestrated moment.
 8. **The CV** (`/cv`, printed to `cv.pdf`) uses the same tokens, forced to the light palette. It prints Cormorant headings, Inter text and tracked labels, and shows the accent rule only on screen.
+9. **Projects** (`ProjectList.astro`, `ProjectCard.astro`, `ProjectShot.astro`) run full width: heading left, pill filters right, then a 4 / 2 / 1 column card grid and a hairline footer with the count and "View all projects" (eight cards first, two rows of four).
+   - **Card:** 2:1 picture, year and status, upright `h3`, the `summary` line, up to three tech chips. The whole card opens a `<dialog>` with the full description; the corner arrow goes to the project's URL when it has one.
+   - **Groups:** projects that ended before `EARLIER_BEFORE` (in `ProjectList.astro`) sit under an "Earlier projects" divider, shown only when cards from both groups are visible.
+   - **Status:** Live / Down is checked in the browser for projects with a URL; the rest show Ongoing or Completed from their end date.
+   - **Pictures:** `src/assets/projects/<project id>/NN-name.webp` (`src/lib/shots.ts`). The first is the cover, cropped 2:1 from the top left; a badge shows the number of pictures. Without any, a placeholder is drawn from the project type.
+   - **Gallery** (`ProjectGallery.astro`): the dialog shows every picture uncropped in a 16:9 frame, as a swipeable row with arrows, arrow keys and a counter. Animations autoplay on the card and in the dialog, only while on screen; the dialog has a Pause button, and they stay still under reduced motion.
+   - Without JS every card shows and the filters are hidden.
 
 ## Checklist for changes
 

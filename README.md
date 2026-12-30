@@ -17,10 +17,25 @@ All content lives in `src/data/`. The build validates it against the schemas in 
 | `profile.ts`        | Name, headline, email, social links, Formspree endpoint                                  |
 | `intro.md`          | The About section                                                                        |
 | `experience.yaml`   | Jobs, education and courses. Outsourcing roles nest client work under `engagements`.     |
-| `projects.yaml`     | Projects. `technologies` lists ids from `technologies.yaml`.                             |
+| `projects.yaml`     | Projects. `technologies` lists ids from `technologies.yaml`. Pictures: see below.        |
 | `technologies.yaml` | Tech names, links and groups. `featured: <rank>` pins day-job tech to the top of Skills. |
 
 Dates are `Mon YYYY` (for example `Jun 2023`) or `Present`. Add `cvExclude: true` to keep an entry on the site but off the CV.
+
+## Project pictures
+
+Each project has a folder named after its id, and the site picks up whatever is in it:
+
+```
+src/assets/projects/analytics-engine/
+  01-chart-editor.webp      first one is the card's cover
+  02-datasets.webp          the name is the caption ("Datasets")
+src/assets/projects/sesh-it/
+  01-gameplay.webp          animated
+  01-gameplay.poster.webp   its still frame, shown until it plays
+```
+
+Add pictures or GIFs with `npm run shots -- <project id> <files or folder>`. It converts them to WebP, caps the width at 2000px, strips metadata and numbers them. To reorder or recaption, rename the files; to remove one, delete it. A folder that matches no project id fails the build.
 
 ## CV
 

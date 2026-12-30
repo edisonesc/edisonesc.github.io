@@ -1,0 +1,124 @@
+---
+import { Image } from "astro:assets";
+/**
+ * The picture on a project card: its first screenshot, or a drawn placeholder shaped by the project type.
+ * Screenshots live in src/assets/projects/<project id>/ (see src/lib/shots.ts).
+ */
+import type { ProjectWithTech } from "../lib/content";
+import { getShots } from "../lib/shots";
+import Icon from "./Icon.astro";
+
+interface Props {
+	project: ProjectWithTech;
+	title: string;
+	sizes: string;
+}
+const { project: p, title, sizes } = Astro.props;
+const shortTitle = title.replace(/\s*\(.*\)$/, "");
+
+const shots = getShots(p.id);
+const cover = shots[0]?.image;
+// A strip wider than the 2:1 frame is scaled up to fill its height, so it needs more pixels than its box suggests.
+const widths = cover && cover.width / cover.height > 3 ? [1200, 2000] : [400, 800, 1200];
+const badge = shots.length > 1 && `${shots.length} pictures`;
+// Web projects are the most common, so they rotate through three looks.
+const look = [...p.id].reduce((n, c) => n + c.charCodeAt(0), 0) % 3;
+const bars = [62, 38, 80, 54, 92, 70, 46, 84];
+---
+
+<div class:list={["shot", p.data.type, `look-${look}`]}>
+	{
+		shots[0]?.poster ? (
+			<Image src={shots[0].poster} alt={`${title}: ${shots[0].caption}`} data-animation={shots[0].image.src} />
+		) : cover ? (
+			<Image src={cover} alt={`${title}: ${shots[0].caption}`} widths={widths} sizes={sizes} />
+		) : (
+			<div class="art" aria-hidden="true">
+				{p.data.type === "web" && (
+					<div class="window">
+						<div class="bar"><i /><i /><i /></div>
+						<p class="name">{shortTitle}</p>
+						<div class="tiles"><b /><b /><b /></div>
+					</div>
+				)}
+				{p.data.type === "mobile" && (
+					<div class="phone">
+						<span class="notch" />
+						<p class="name">{shortTitle}</p>
+						<div class="lines"><b /><b /><b /></div>
+					</div>
+				)}
+				{p.data.type === "system" && (
+					<div class="panels">
+						<div class="panel chart">{bars.map((h) => <b style={`height:${h}%`} />)}</div>
+						<div class="panel side"><p class="name">{shortTitle}</p><b /><b /></div>
+					</div>
+				)}
+				{p.data.type === "others" && (
+					<div class="window terminal">
+						<div class="bar"><i /><i /><i /></div>
+						<p class="prompt">$ {p.id}</p>
+						<div class="lines"><b /><b /><b /></div>
+					</div>
+				)}
+			</div>
+		)
+	}
+	{
+		badge && (
+			<span class="badge" role="img" aria-label={badge} title={badge}>
+				<Icon name="images" size={13} />
+				{shots.length}
+			</span>
+		)
+	}
+</div>
+
+<style>
+	.shot { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: var(--shot-bg); }
+	.shot :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+	.badge { position: absolute; right: 0.6rem; bottom: 0.6rem; display: flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.5rem; border-radius: 1rem; background: rgb(14 13 11 / 0.72); color: #fff; font-size: 0.6875rem; line-height: 1.4; }
+	.art { height: 100%; display: grid; justify-items: center; align-items: end; color: var(--shot-ink); }
+	.web.look-1 { background: var(--shot-forest); }
+	.web.look-1 .window { background: var(--shot-paper); color: var(--shot-paper-ink); border-color: var(--shot-paper); }
+	.web.look-1 :is(.tiles b, .bar i) { background: var(--shot-paper-line); }
+	.web.look-1 .tiles { grid-template-columns: repeat(4, 1fr); }
+	.web.look-1 .tiles b:first-child { grid-column: span 2; background: var(--shot-forest); }
+	.web.look-2 { background: var(--shot-stone); }
+	.web.look-2 .tiles { grid-template-columns: 1fr 2.6fr; }
+	.web.look-2 .tiles b:first-child { background: var(--shot-line); }
+	.web.look-2 .tiles b:nth-child(2) { background: var(--shot-stone); }
+	.web.look-2 .tiles b:last-child { display: none; }
+	.mobile { background: var(--shot-forest); }
+	.system { background: var(--shot-stone); }
+	.art b { display: block; background: var(--shot-line); border-radius: var(--radius-sm); }
+	.name { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.15; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+
+	.window { width: 84%; height: 86%; padding: 0.75rem 1rem 0; background: var(--shot-panel); border: 1px solid var(--shot-line); border-bottom: 0; border-radius: var(--radius-card) var(--radius-card) 0 0; display: flex; flex-direction: column; gap: 0.75rem; }
+	.bar { display: flex; gap: 0.3rem; }
+	.bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--shot-line); }
+	.tiles { flex: 1; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0.5rem; }
+	.tiles b { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+	.tiles b:first-child { background: var(--shot-forest); }
+
+	.lines { display: grid; gap: 0.5rem; width: 100%; }
+	.lines b { height: 6px; }
+	.lines b:nth-child(1) { width: 70%; }
+	.lines b:nth-child(2) { width: 48%; }
+	.lines b:nth-child(3) { width: 60%; }
+	.prompt { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.8125rem; line-height: 1.4; }
+
+	.phone { width: 44%; max-width: 13rem; height: 88%; padding: 0.6rem 1rem 0; background: var(--shot-panel); border: 3px solid var(--shot-line); border-bottom: 0; border-radius: 1.5rem 1.5rem 0 0; display: flex; flex-direction: column; align-items: center; gap: 0.85rem; text-align: center; }
+	.notch { width: 34%; height: 7px; border-radius: 1rem; background: var(--shot-line); }
+	.phone .name { flex: none; font-size: 1rem; }
+	.phone .lines { justify-items: center; }
+
+	.panels { width: 88%; height: 82%; display: grid; grid-template-columns: 1.3fr 1fr; gap: 0.6rem; }
+	.panel { min-width: 0; padding: 0.9rem; background: var(--shot-paper); color: var(--shot-paper-ink); border-radius: var(--radius-sm); }
+	.chart { display: flex; align-items: end; gap: 6%; padding-bottom: 0; border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+	.chart b { flex: 1; background: var(--shot-forest); border-radius: 0; }
+	.side { padding: 0.6rem; align-self: start; display: grid; gap: 0.5rem; }
+	.side .name { font-size: 1rem; overflow-wrap: break-word; }
+	.side b { height: 5px; background: var(--shot-paper-line); }
+	.side b:last-child { width: 60%; }
+</style>

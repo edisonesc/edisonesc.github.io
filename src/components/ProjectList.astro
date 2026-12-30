@@ -1,49 +1,161 @@
 ---
-import type { ProjectWithTech } from "../lib/content";
+import { PROJECT_CATEGORIES, type ProjectWithTech, projectCategories } from "../lib/content";
+import { startYear, toMonthIndex } from "../lib/dates";
 import Icon from "./Icon.astro";
-import ProjectRow from "./ProjectRow.astro";
+import ProjectCard from "./ProjectCard.astro";
 
 interface Props {
 	projects: ProjectWithTech[];
-	/** Projects shown before the "older projects" disclosure. */
-	visible?: number;
 }
-const { projects, visible = 6 } = Astro.props;
-const recent = projects.slice(0, visible);
-const older = projects.slice(visible);
+/** Cards shown before "View all projects". The no-flash CSS rule below uses the same number. */
+const VISIBLE = 8;
+/** Projects that ended before this month go under the "Earlier projects" divider. */
+const EARLIER_BEFORE = "Jan 2025";
+const { projects } = Astro.props;
+const isEarlier = (p: ProjectWithTech) => toMonthIndex(p.data.end) < toMonthIndex(EARLIER_BEFORE);
+const recent = projects.filter((p) => !isEarlier(p));
+const earlier = projects.filter(isEarlier);
+const earlierYears = earlier.flatMap((p) => [startYear(p.data.start), startYear(p.data.end)]);
+const used = new Set(projects.flatMap(projectCategories));
+const filters = [{ key: "all", label: "All" }, ...PROJECT_CATEGORIES.filter((c) => used.has(c.key))];
 ---
 
-<ol role="list" class="border-b border-rule">
-	{recent.map((p) => <ProjectRow project={p} />)}
-</ol>
-{
-	older.length > 0 && (
-		<details class="mt-6" id="older-projects">
-			<summary class="toggle">
-				<Icon name="plus" size={14} />
-				<span class="when-closed">Show {older.length} older projects</span>
-				<span class="when-open">Hide older projects</span>
-			</summary>
-			<ol role="list" class="mt-6 border-b border-rule">
-				{older.map((p) => <ProjectRow project={p} />)}
-			</ol>
-		</details>
-	)
-}
+<div id="project-list" data-visible={VISIBLE}>
+	<header class="head">
+		<div>
+			<slot name="title" />
+			<p class="label mt-3">A collection of side projects, experiments and builds</p>
+		</div>
+		<div class="filters js-only" role="group" aria-label="Filter projects">
+			{filters.map((f) => <button type="button" data-filter={f.key} aria-pressed={f.key === "all" ? "true" : "false"}>{f.label}</button>)}
+		</div>
+	</header>
+
+	<ol role="list" class="cards reveal" data-initial>
+		{recent.map((p) => <ProjectCard project={p} />)}
+		{
+			earlier.length > 0 && (
+				<li class="divider" data-divider>
+					<h3>Earlier projects</h3>
+					<span class="line" aria-hidden="true" />
+					<span class="label">{Math.min(...earlierYears)} – {Math.max(...earlierYears)}</span>
+				</li>
+			)
+		}
+		{earlier.map((p) => <ProjectCard project={p} />)}
+	</ol>
+
+	<footer class="tail">
+		<p class="label" data-count aria-live="polite">{projects.length} projects</p>
+		<button type="button" class="label all js-only" data-toggle aria-expanded="false">
+			<span class="ring"><Icon name="arrow-down" size={12} /></span>
+			<span data-toggle-label>View all projects</span>
+		</button>
+	</footer>
+</div>
+
+<style>
+	:global(html:not(.js)) .js-only { display: none; }
+	.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3); }
+	.filters { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-inline: -0.25rem; }
+	.filters button {
+		padding: 0.5rem 1rem; border: 0; border-radius: 2rem; background: transparent; cursor: pointer;
+		font-size: 0.875rem; line-height: 1.4; color: var(--ink-mid); transition: background var(--t-fast), color var(--t-fast);
+	}
+	.filters button:hover { color: var(--ink); }
+	.filters button[aria-pressed="true"] { background: var(--rule); color: var(--ink); font-weight: 500; }
+
+	.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); margin-top: var(--sp-4); }
+	@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (min-width: 1024px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); } }
+	/* Before the script runs, so the full list never flashes. */
+	:global(.js) .cards[data-initial] > :global(li:nth-child(n + 9)) { display: none; }
+
+	.divider { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-2); margin-block: var(--sp-3) var(--sp-1); }
+	.divider[hidden] { display: none; }
+	.divider h3 { font-style: normal; }
+	.line { flex: 1; height: 1px; background: var(--rule); }
+
+	.tail { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: var(--sp-4); padding-top: var(--sp-2); border-top: 1px solid var(--rule); }
+	.all { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+	.all[hidden] { display: none; }
+	.ring { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border: 1px solid currentColor; border-radius: 50%; transition: transform var(--t-mid); }
+	.all[aria-expanded="true"] .ring { transform: rotate(180deg); }
+</style>
 
 <script>
-	// Open the older-projects disclosure when a link targets a project hidden inside it.
+	const root = document.getElementById("project-list") as HTMLElement;
+	const list = root.querySelector(".cards") as HTMLElement;
+	const divider = list.querySelector<HTMLElement>("[data-divider]");
+	const items = ([...list.children] as HTMLElement[]).filter((el) => el !== divider);
+	const isEarlier = (el: HTMLElement) =>
+		!!divider && !!(divider.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+	const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+	const count = root.querySelector("[data-count]") as HTMLElement;
+	const toggle = root.querySelector("[data-toggle]") as HTMLButtonElement;
+	const toggleLabel = root.querySelector("[data-toggle-label]") as HTMLElement;
+	const limit = Number(root.dataset.visible);
+	let filter = "all";
+	let expanded = false;
+
+	const render = () => {
+		const matches = items.filter((el) => filter === "all" || el.dataset.categories?.split(" ").includes(filter));
+		const shown = new Set(expanded ? matches : matches.slice(0, limit));
+		for (const el of items) el.hidden = !shown.has(el);
+		// The divider only makes sense with cards on both sides of it.
+		if (divider) divider.hidden = ![...shown].some(isEarlier) || [...shown].every(isEarlier);
+		list.removeAttribute("data-initial");
+		for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
+		const noun = matches.length === 1 ? "project" : "projects";
+		count.textContent =
+			shown.size < matches.length ? `${shown.size} of ${matches.length} ${noun}` : `${matches.length} ${noun}`;
+		toggle.hidden = matches.length <= limit;
+		toggle.setAttribute("aria-expanded", String(expanded));
+		toggleLabel.textContent = expanded ? "Show fewer" : "View all projects";
+	};
+
+	for (const b of buttons) {
+		b.addEventListener("click", () => {
+			filter = b.dataset.filter ?? "all";
+			expanded = false;
+			render();
+		});
+	}
+	toggle.addEventListener("click", () => {
+		expanded = !expanded;
+		render();
+		if (!expanded) root.scrollIntoView();
+	});
+	render();
+
+	// The timeline links to projects by id; bring a hidden card back before scrolling to it.
 	const openFor = () => {
-		const id = decodeURIComponent(location.hash.slice(1));
-		const el = id && document.getElementById(id);
-		const details = document.getElementById("older-projects") as HTMLDetailsElement | null;
-		if (el && details?.contains(el) && !details.open) {
-			details.open = true;
-			el.scrollIntoView();
-		}
+		const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+		if (!el || !items.includes(el) || !el.hidden) return;
+		filter = "all";
+		expanded = true;
+		render();
+		el.scrollIntoView();
 	};
 	openFor();
 	window.addEventListener("hashchange", openFor);
+
+	// Dialogs open through HTML invoker commands; this covers browsers without them.
+	if (!("commandForElement" in HTMLButtonElement.prototype)) {
+		root.addEventListener("click", (e) => {
+			const button = e.target instanceof Element && e.target.closest("[commandfor]");
+			if (!button) return;
+			const dialog = document.getElementById(button.getAttribute("commandfor") ?? "") as HTMLDialogElement | null;
+			if (button.getAttribute("command") === "close") dialog?.close();
+			else dialog?.showModal();
+		});
+	}
+	// Backdrop click closes, for browsers without closedby.
+	if (!("closedBy" in HTMLDialogElement.prototype)) {
+		root.addEventListener("click", (e) => {
+			if (e.target instanceof HTMLDialogElement) e.target.close();
+		});
+	}
 
 	// Live badge: a no-cors request resolves (opaque) when the host answers and rejects when it can't be reached.
 	const STATES = {
