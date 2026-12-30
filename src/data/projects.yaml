@@ -7,7 +7,7 @@
   name: Home Cinema — Self-hosted Movie Player and TV Remote
   summary: "Movies, photos and video links on a home TV, controlled from any phone."
   start: Dec 2026
-  end: Present
+  end: Dec 2026
   description: "Web app for playing movies, photos and video links on a home TV from any phone, or watching in the browser. A Raspberry Pi runs the player and a home server handles the heavier work, such as downloads and video conversion. Built to recover by itself, with live updates across devices, phone alerts and Google sign-in."
   type: web
   technologies: [python, flask, rpi, docker, ffmpeg, ytdlp, cloudflare, html]
@@ -16,7 +16,7 @@
   name: KNUC Photos — Self-hosted Photo Dumps and Public Gallery
   summary: "Photo and clip dumps on a home server, with private management and a public 3D gallery."
   start: Dec 2026
-  end: Present
+  end: Dec 2026
   description: "Photo and clip dumps on a home server, run as two Docker services from one repo. A private React app, behind Cloudflare Access, handles resumable chunked uploads of whole folders, a trimmer for long clips, drag-and-drop ordering, captions, albums and publishing. A worker makes WebP sizes and H.264 versions with location and camera data removed, and builds a depth map for each photo with a small ONNX depth model running on the CPU. The public gallery is a read-only FastAPI site that sees only a published list of web versions, never the originals or the database. Its home page shows the feed as a 3D spiral of depth-lifted point clouds in three.js, with a justified grid, albums and a full-screen viewer that also work without JavaScript. Every photo is shown through a teal-and-orange grade and film grain, and the stored files stay as shot."
   type: web
   technologies: [python, fastapi, react, typescript, vite, threejs, docker, sqlite, ffmpeg, cloudflare, vitest]
@@ -25,7 +25,7 @@
   name: KNUC Apps — Self-hosted Utility Apps and Music Downloader
   summary: "A home-server platform for small utility apps, starting with a music downloader."
   start: Dec 2026
-  end: Present
+  end: Dec 2026
   description: "A platform for small personal utility apps on a home server, built as one FastAPI service in Docker. Each app is a self-contained package that plugs into a shared page layout, launcher and sign-in check, so new apps follow the same pattern. It is reached through a Cloudflare Tunnel behind Cloudflare Access, and the service also verifies the Access token itself, refusing every request if sign-in is not configured. The first app saves songs from YouTube, YouTube Music, Spotify and Instagram Reels as tagged mp3 files with cover art. Links are checked against an allow-list, downloads run in a SQLite-backed queue that survives restarts, and files are staged before they join the library. A plain HTML and JavaScript page handles the queue, search, playback, download and delete, in light and dark mode on desktop and mobile. A weekly rebuild keeps the download tools current."
   type: web
   technologies: [python, fastapi, docker, sqlite, ffmpeg, ytdlp, cloudflare, html]
@@ -53,7 +53,7 @@
   name: Training Intelligence — Personal Training Dashboard
   summary: "Lifts, recovery and Garmin data in one dashboard, with forecasts and AI reviews."
   start: Nov 2026
-  end: Present
+  end: Dec 2026
   description: "Personal training dashboard for lifts, recovery, Garmin data and daily logs. The data started in a private Google Sheet and now lives in Cloudflare D1 behind a Worker API that only the owner can call; the Sheet is kept as a nightly export in its original layout. An Angular 20 PWA logs workouts and daily entries with undo and queued saves, and shows charts, a training calendar, and 2D and 3D muscle maps. Python jobs import Garmin data, fit a trend per exercise, and publish a forecast only where it beats a naive baseline in backtests. AI features (weekly review, a chat over the full training history, a next-week plan draft, reading picks and narrated report videos) run on a self-hosted service that calls CLI models in a fallback order. Prompts stay on the server, figures in answers are checked against the data, and personal notes are never sent. Google sign-in with server-held refresh tokens, deployed on Cloudflare Workers."
   type: web
   technologies:
@@ -162,7 +162,7 @@
   name: Analytics Engine — Self-hosted Business Intelligence Platform
   summary: "Self-hosted BI with a SQL editor, chart builder and drag-and-drop dashboards."
   start: Mar 2026
-  end: Present
+  end: Sep 2026
   description: Architected and built a production-grade BI tool from the ground up using Next.js 19 App Router, NestJS, Node.js, React 19, TypeScript, and MySQL. Features include a multi-tab SQL editor with schema browsing, a NestJS/Node.js-backed API layer, a chart builder supporting 10 visualization types, drag-and-drop dashboard composition, real-time cross-chart filtering, role-based access control, and embeddable public dashboards. Leveraged AI tools (Claude, ChatGPT, Gemini, NotebookLM) as an acceleration layer for implementation and exploration, with all outputs critically evaluated, adapted, and integrated—retaining full ownership of design decisions, correctness, and debugging. Designed for teams who want Superset-level capability on their own infrastructure.
   type: system
   technologies:

@@ -24,7 +24,6 @@ const filters = [{ key: "all", label: "All" }, ...PROJECT_CATEGORIES.filter((c) 
 	<header class="head">
 		<div>
 			<slot name="title" />
-			<p class="label mt-3">A collection of side projects, experiments and builds</p>
 		</div>
 		<div class="filters js-only" role="group" aria-label="Filter projects">
 			{filters.map((f) => <button type="button" data-filter={f.key} aria-pressed={f.key === "all" ? "true" : "false"}>{f.label}</button>)}
