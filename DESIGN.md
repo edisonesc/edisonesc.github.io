@@ -47,7 +47,7 @@ All values live in **`src/styles/tokens.css`**, and every page (site, `/cv`, `/o
    - **Focus:** hovering or focusing a mark dims the rest to 25% and shows an inverse ink tooltip (title in Cormorant italic, dates as a label). Tooltips flip to right-anchored past 62% of the width.
    - **Motion:** the bar draw-in (fill first, then its text) is the page's one orchestrated moment.
 8. **The CV** (`/cv`, printed to `cv.pdf`) uses the same tokens, forced to the light palette. It prints Cormorant headings, Inter text and tracked labels, and shows the accent rule only on screen.
-9. **Projects** (`ProjectList.astro`, `ProjectCard.astro`, `ProjectShot.astro`) run full width: heading left, pill filters right, then a 4 / 2 / 1 column card grid and a hairline footer with the count and "View all projects" (eight cards first, two rows of four).
+9. **Projects** (`ProjectList.astro`, `ProjectCard.astro`, `ProjectShot.astro`) run full width: heading left, pill filters right, then a 4 / 2 / 1 column card grid and a hairline footer with the count and "View all projects" (twelve cards first, three rows of four).
    - **Card:** 2:1 picture, year and status, upright `h3`, the `summary` line, up to three tech chips. The whole card opens a `<dialog>` with the full description; the corner arrow goes to the project's URL when it has one.
    - **Groups:** projects that ended before `EARLIER_BEFORE` (in `ProjectList.astro`) sit under an "Earlier projects" divider, shown only when cards from both groups are visible.
    - **Status:** Live / Down is checked in the browser for projects with a URL; the rest show Ongoing or Completed from their end date.

@@ -8,7 +8,7 @@ interface Props {
 	projects: ProjectWithTech[];
 }
 /** Cards shown before "View all projects". The no-flash CSS rule below uses the same number. */
-const VISIBLE = 8;
+const VISIBLE = 12;
 /** Projects that ended before this month go under the "Earlier projects" divider. */
 const EARLIER_BEFORE = "Jan 2025";
 const { projects } = Astro.props;
@@ -69,7 +69,7 @@ const filters = [{ key: "all", label: "All" }, ...PROJECT_CATEGORIES.filter((c) 
 	@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	@media (min-width: 1024px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); } }
 	/* Before the script runs, so the full list never flashes. */
-	:global(.js) .cards[data-initial] > :global(li:nth-child(n + 9)) { display: none; }
+	:global(.js) .cards[data-initial] > :global(li:nth-child(n + 13)) { display: none; }
 
 	.divider { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-2); margin-block: var(--sp-3) var(--sp-1); }
 	.divider[hidden] { display: none; }
